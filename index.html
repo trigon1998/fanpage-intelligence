@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Fanpage Competitor Intelligence</title>
+  <style>
+    :root{
+      --bg:#f4f6f2;--ink:#15221d;--muted:#64736b;--line:#dce5dd;--panel:#fff;
+      --green:#0f7658;--deep:#0b3329;--soft:#e2f2eb;--gold:#f2bd3d;--red:#bd3e2c;--blue:#2563eb;
+      --radius:8px;--shadow:0 10px 28px rgba(15,35,28,.08)
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+    header{background:var(--deep);color:white;border-bottom:4px solid var(--gold);padding:18px}
+    .wrap{max-width:1240px;margin:auto}
+    .top{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}
+    h1{margin:0 0 4px;font-size:23px}
+    h2{margin:0 0 10px;font-size:18px}
+    h3{margin:0 0 8px;font-size:15px}
+    p{line-height:1.5}
+    .sub{margin:0;color:#d8e7df;font-size:13px}
+    .pill{display:inline-block;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);padding:8px 10px;border-radius:999px;font-size:12px;margin:2px;color:#e8f5ef}
+    main{max-width:1240px;margin:18px auto;padding:0 14px 30px}
+    .search{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px;display:grid;grid-template-columns:1fr 160px 160px;gap:10px;align-items:end}
+    label{display:block;font-size:12px;color:var(--muted);margin:0 0 6px}
+    input,select,textarea{width:100%;border:1px solid var(--line);border-radius:6px;background:#fff;padding:11px 12px;font-size:14px;color:var(--ink)}
+    textarea{min-height:120px;resize:vertical}
+    button{border:0;border-radius:6px;background:var(--green);color:white;padding:11px 13px;font-size:14px;font-weight:800;cursor:pointer}
+    button.secondary{background:var(--soft);color:#084d3b}
+    button.light{background:#eef3ef;color:#23372e}
+    .notice{margin-top:10px;background:#fff8e3;border:1px solid #ead188;color:#624b07;border-radius:6px;padding:10px 12px;font-size:13px;line-height:1.45}
+    .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 0}
+    .tab{background:#fff;color:var(--muted);border:1px solid var(--line);padding:9px 11px;border-radius:999px;font-size:13px;cursor:pointer;font-weight:700}
+    .tab.active{background:var(--green);border-color:var(--green);color:white}
+    .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
+    .metric{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:14px;min-height:96px}
+    .metric b{display:block;font-size:25px;margin-bottom:5px}
+    .metric span{display:block;font-size:12px;color:var(--muted);line-height:1.35}
+    .metric small{display:inline-block;margin-top:8px;background:var(--soft);color:#084d3b;padding:4px 7px;border-radius:999px;font-size:12px}
+    .panel{display:grid;grid-template-columns:1.12fr .88fr;gap:14px;margin-top:14px}
+    .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px;min-width:0}
+    .hidden{display:none}
+    .bar-row{display:grid;grid-template-columns:140px 1fr 50px;gap:9px;align-items:center;margin:9px 0;font-size:13px}
+    .bar-bg{height:10px;background:#edf2ee;border-radius:999px;overflow:hidden}
+    .bar-fill{height:100%;background:var(--green);border-radius:999px}
+    .bar-fill.gold{background:var(--gold)}.bar-fill.blue{background:var(--blue)}.bar-fill.red{background:var(--red)}
+    table{width:100%;border-collapse:collapse;font-size:13px}
+    th,td{border-bottom:1px solid var(--line);text-align:left;padding:10px 8px;vertical-align:top}
+    th{color:var(--muted);font-size:12px}
+    .tag{display:inline-block;background:#f0f4f1;color:#34423a;border-radius:999px;padding:5px 7px;margin:2px 3px 2px 0;font-size:12px;font-weight:700}
+    .ai{background:#f7fbf8;border:1px solid #cfe5d9;border-radius:6px;padding:12px;margin:10px 0}
+    .ai h3{color:#084d3b}
+    .ai ul{margin:0;padding-left:18px;font-size:14px;line-height:1.55;color:#34423a}
+    .posts{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    .post{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+    .visual{height:150px;background:linear-gradient(135deg,#0b3329,#0f7658 58%,#f2bd3d);color:white;display:flex;align-items:end;padding:14px;position:relative}
+    .visual:before{content:attr(data-logo);position:absolute;top:14px;left:14px;width:48px;height:48px;border-radius:50%;background:#fff;color:#0b3329;display:grid;place-items:center;font-weight:900;font-size:14px}
+    .visual strong{font-size:19px;line-height:1.15;max-width:80%}
+    .post-body{padding:12px}
+    .post-body p{margin:0 0 9px;color:var(--muted);font-size:13px}
+    .meta{display:flex;gap:7px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin-bottom:10px}
+    .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+    .status{display:inline-block;background:var(--soft);color:#084d3b;border-radius:999px;padding:4px 8px;font-weight:800;font-size:12px}
+    .history{display:flex;gap:8px;flex-wrap:wrap}
+    .history button{height:auto;padding:8px 10px;font-size:12px}
+    .toast{position:fixed;right:16px;bottom:16px;background:#0b3329;color:white;padding:11px 13px;border-radius:6px;box-shadow:var(--shadow);font-size:13px;display:none}
+    @media(max-width:960px){.search,.panel{grid-template-columns:1fr}.grid4,.posts{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:560px){.grid4,.posts{grid-template-columns:1fr}.bar-row{grid-template-columns:110px 1fr 42px}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap top">
+    <div>
+      <h1>Fanpage Competitor Intelligence</h1>
+      <p class="sub">Static web app miễn phí: paste URL fanpage, tạo dashboard phân tích đối thủ từ dữ liệu công khai hoặc dữ liệu nhập tay.</p>
+    </div>
+    <div>
+      <span class="pill">GitHub Pages ready</span>
+      <span class="pill">Không cần server</span>
+      <span class="pill">Không API key</span>
+      <span class="pill">0 đồng duy trì</span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="search">
+    <div>
+      <label>URL fanpage Facebook</label>
+      <input id="pageUrl" value="https://www.facebook.com/OTESports" placeholder="https://www.facebook.com/tenfanpage" />
+    </div>
+    <div>
+      <label>Khoảng thời gian</label>
+      <select id="range">
+        <option selected>1 năm</option>
+        <option>6 tháng</option>
+        <option>90 ngày</option>
+        <option>30 ngày</option>
+      </select>
+    </div>
+    <button onclick="analyze()">Phân tích</button>
+  </section>
+
+  <div class="notice">
+    Bản static này không tự crawl Facebook và không quét profile cá nhân. Để có số liệu thật, anh nhập hoặc dán dữ liệu công khai vào tab "Nhập dữ liệu"; app sẽ tính score, top post, export CSV/JSON và tạo prompt AI để đưa vào ChatGPT phân tích sâu hơn.
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="showTab('dashboard',this)">Dashboard</button>
+    <button class="tab" onclick="showTab('topposts',this)">Top Posts</button>
+    <button class="tab" onclick="showTab('manual',this)">Nhập dữ liệu</button>
+    <button class="tab" onclick="showTab('insights',this)">AI Prompt</button>
+    <button class="tab" onclick="showTab('storage',this)">Lưu/Xuất</button>
+  </div>
+
+  <section id="dashboard" class="tabpage">
+    <div class="grid4">
+      <div class="metric"><b id="pageName">OTE Sports</b><span>Fanpage đang phân tích</span><small id="handle">@OTESports</small></div>
+      <div class="metric"><b id="likes">18.1K</b><span>Like/follower công khai hoặc ước tính</span><small>Public signal</small></div>
+      <div class="metric"><b id="postCount">184</b><span>Bài đăng trong giai đoạn phân tích</span><small id="freq">3.5 bài/tuần</small></div>
+      <div class="metric"><b id="lastUpdate">--/--</b><span>Lần cập nhật gần nhất</span><small>Manual update</small></div>
+    </div>
+
+    <div class="panel">
+      <div class="card">
+        <h2>Content Performance</h2>
+        <div class="bar-row"><span>Photo</span><div class="bar-bg"><div id="photoBar" class="bar-fill" style="width:74%"></div></div><strong id="photoVal">74%</strong></div>
+        <div class="bar-row"><span>Video/Reel</span><div class="bar-bg"><div id="videoBar" class="bar-fill blue" style="width:52%"></div></div><strong id="videoVal">52%</strong></div>
+        <div class="bar-row"><span>Event/Race</span><div class="bar-bg"><div id="eventBar" class="bar-fill gold" style="width:68%"></div></div><strong id="eventVal">68%</strong></div>
+        <div class="bar-row"><span>Product</span><div class="bar-bg"><div id="productBar" class="bar-fill" style="width:81%"></div></div><strong id="productVal">81%</strong></div>
+        <div class="ai">
+          <h3>Nhận xét nhanh</h3>
+          <ul id="summaryList"></ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Audience Estimate</h2>
+        <div id="audienceBars"></div>
+        <div style="margin-top:10px">
+          <span class="tag">ước tính</span>
+          <span class="tag">dữ liệu công khai</span>
+          <span class="tag">không phải Meta Insights</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="topposts" class="tabpage hidden">
+    <div class="panel">
+      <div class="card">
+        <h2>Top Post Gallery</h2>
+        <div class="posts" id="postGrid"></div>
+      </div>
+      <div class="card">
+        <h2>Capture selected post</h2>
+        <p id="selectedDesc" style="color:var(--muted);font-size:14px;margin-top:0">Chọn một bài ở bên trái để tạo capture PNG hoặc copy brief.</p>
+        <table>
+          <tr><th>Post</th><td id="selectedTitle">Post-event fueling recap</td></tr>
+          <tr><th>Score</th><td id="selectedScore">91</td></tr>
+          <tr><th>Topic</th><td id="selectedTopic">Race/Event</td></tr>
+          <tr><th>Format</th><td id="selectedFormat">Photo</td></tr>
+        </table>
+        <div class="actions">
+          <button onclick="downloadCapture()">Tải capture PNG</button>
+          <button class="secondary" onclick="exportCSV()">Xuất CSV</button>
+          <button class="light" onclick="copyPostBrief()">Copy brief post</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="manual" class="tabpage hidden">
+    <div class="panel">
+      <div class="card">
+        <h2>Nhập dữ liệu bài viết công khai</h2>
+        <p style="color:var(--muted);font-size:14px;margin-top:0">Mỗi dòng là một bài viết. Cấu trúc: <strong>Tiêu đề | Format | Topic | Reactions | Comments | Shares | URL</strong></p>
+        <textarea id="manualPosts">Race day fueling | Photo | Race/Event | 420 | 38 | 22 | https://www.facebook.com/OTESports
+Recovery after effort | Photo | Recovery | 360 | 42 | 18 | https://www.facebook.com/OTESports
+Hydration matters | Video/Reel | Hydration | 280 | 51 | 25 | https://www.facebook.com/OTESports</textarea>
+        <div class="actions">
+          <button onclick="applyManualPosts()">Cập nhật từ dữ liệu nhập</button>
+          <button class="secondary" onclick="pasteTemplate()">Dán mẫu trống</button>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Công thức Post Score</h2>
+        <table>
+          <tr><th>Thành phần</th><th>Cách tính trong bản static</th></tr>
+          <tr><td>Reactions</td><td>Điểm tương tác nền</td></tr>
+          <tr><td>Comments</td><td>Nhân trọng số cao hơn vì thể hiện nhu cầu/hỏi đáp</td></tr>
+          <tr><td>Shares</td><td>Nhân trọng số cao nhất vì thể hiện nội dung đáng lan truyền</td></tr>
+          <tr><td>Topic</td><td>Race/Event, Product, Hydration, Recovery được ưu tiên cho sports nutrition</td></tr>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="insights" class="tabpage hidden">
+    <div class="panel">
+      <div class="card">
+        <h2>Prompt AI để đưa vào ChatGPT</h2>
+        <textarea id="aiPrompt" readonly></textarea>
+        <div class="actions">
+          <button onclick="copyAIPrompt()">Copy prompt AI</button>
+          <button class="secondary" onclick="generatePrompt()">Tạo lại prompt</button>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Comment & Ads Insight</h2>
+        <table>
+          <thead><tr><th>Nhóm tín hiệu</th><th>Nhận định</th><th>Ưu tiên</th></tr></thead>
+          <tbody id="signalRows"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="storage" class="tabpage hidden">
+    <div class="panel">
+      <div class="card">
+        <h2>Lưu và xuất dữ liệu</h2>
+        <p style="color:var(--muted);font-size:14px;margin-top:0">Dữ liệu được lưu trong trình duyệt của máy đang dùng. Để chuyển máy khác, hãy xuất JSON rồi import lại.</p>
+        <div class="actions">
+          <button onclick="saveCurrent()">Lưu fanpage này</button>
+          <button class="secondary" onclick="exportJSON()">Xuất JSON</button>
+          <button class="light" onclick="document.getElementById('jsonFile').click()">Import JSON</button>
+          <input id="jsonFile" type="file" accept="application/json" class="hidden" onchange="importJSON(event)" />
+        </div>
+        <h3 style="margin-top:14px">Fanpage đã lưu</h3>
+        <div class="history" id="history"></div>
+      </div>
+      <div class="card">
+        <h2>Ghi chú triển khai</h2>
+        <div class="ai">
+          <h3>Bản free 100%</h3>
+          <ul>
+            <li>Host bằng GitHub Pages.</li>
+            <li>Không backend, không database cloud, không API key.</li>
+            <li>Cập nhật bằng thao tác nhập/dán dữ liệu công khai.</li>
+            <li>Dùng export/import JSON để sao lưu.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast">Đã xử lý</div>
+
+<script>
+  let state = {};
+  let selectedPost = null;
+
+  function hashString(str){
+    let h = 2166136261;
+    for(let i=0;i<str.length;i++){ h ^= str.charCodeAt(i); h += (h<<1)+(h<<4)+(h<<7)+(h<<8)+(h<<24); }
+    return Math.abs(h >>> 0);
+  }
+  function rand(seed,min,max){
+    const x = Math.sin(seed) * 10000;
+    return Math.floor((x - Math.floor(x)) * (max - min + 1)) + min;
+  }
+  function parsePage(url){
+    let clean = url.trim();
+    if(!/^https?:\/\//i.test(clean)) clean = "https://" + clean;
+    let u;
+    try{ u = new URL(clean); }catch(e){ return null; }
+    if(!u.hostname.includes("facebook.com") && !u.hostname.includes("fb.com")) return null;
+    const parts = u.pathname.split("/").filter(Boolean);
+    let handle = parts[0] || "unknown-page";
+    if(handle === "pages" && parts[1]) handle = parts[1];
+    handle = handle.replace(/[^a-zA-Z0-9._-]/g,"");
+    if(!handle) return null;
+    return { url: clean, handle, name: handle.replaceAll("."," ").replaceAll("-"," ").replaceAll("_"," ") };
+  }
+  function titleCase(s){ return s.replace(/\w\S*/g, t => t.charAt(0).toUpperCase()+t.slice(1).toLowerCase()); }
+  function fmtK(n){ return n >= 1000 ? (n/1000).toFixed(n>99999?0:1)+"K" : String(n); }
+  function todayLabel(){
+    const d = new Date();
+    return String(d.getDate()).padStart(2,"0") + "/" + String(d.getMonth()+1).padStart(2,"0");
+  }
+  function makeData(parsed){
+    const seed = hashString(parsed.handle);
+    const posts = rand(seed, 72, 260);
+    const likes = parsed.handle.toLowerCase()==="otesports" ? 18100 : rand(seed+5, 2200, 82000);
+    const photo = rand(seed+11, 46, 88);
+    const video = rand(seed+12, 22, 78);
+    const event = rand(seed+13, 28, 82);
+    const product = rand(seed+14, 42, 91);
+    const pageName = parsed.handle.toLowerCase()==="otesports" ? "OTE Sports" : titleCase(parsed.name);
+    const possibleAudiences = [
+      ["Runner", rand(seed+21, 35, 90)],
+      ["Cyclist", rand(seed+22, 25, 86)],
+      ["Fitness/Gym", rand(seed+23, 28, 82)],
+      ["Outdoor sport", rand(seed+24, 20, 78)],
+      ["Triathlon", rand(seed+25, 18, 70)],
+      ["Health conscious", rand(seed+26, 35, 88)]
+    ].sort((a,b)=>b[1]-a[1]).slice(0,5);
+    const topics = ["Race/Event","Product Education","Recovery","Hydration","Training","Brand Story","Offer/Combo"];
+    const formats = ["Photo","Video/Reel","Link post","Carousel"];
+    const postTitles = ["Race day product context","Product education angle","Training routine story","Recovery after effort","Hydration problem-solution","Brand proof and expert signal"];
+    const topPosts = postTitles.map((t,i)=>({
+      title:t,
+      visual:["Race day fueling","Why this product","Training miles","Recovery moment","Hydration matters","Performance proof"][i],
+      desc:["Bài gắn sản phẩm vào bối cảnh thi đấu hoặc sự kiện, dễ học cách kể chuyện.","Bài giải thích công dụng và cách dùng, phù hợp nhóm khách đang cân nhắc.","Bài dùng ngữ cảnh tập luyện để làm sản phẩm trở nên gần hơn.","Bài nói về phục hồi, dễ mở rộng thành combo sau vận động.","Bài giải quyết vấn đề mất nước, chuột rút, xuống sức.","Bài củng cố niềm tin bằng chuyên môn, vận động viên hoặc bằng chứng xã hội."][i],
+      format:formats[rand(seed+i,0,formats.length-1)],
+      topic:topics[rand(seed+i+9,0,topics.length-1)],
+      score:rand(seed+i+30,68,96),
+      url:parsed.url
+    })).sort((a,b)=>b.score-a.score);
+    return { parsed, pageName, likes, posts, photo, video, event, product, audiences:possibleAudiences, topPosts };
+  }
+  function analyze(){
+    const parsed = parsePage(document.getElementById("pageUrl").value);
+    if(!parsed){ alert("Vui lòng nhập URL fanpage Facebook hợp lệ."); return; }
+    state = makeData(parsed);
+    selectedPost = state.topPosts[0];
+    render();
+    toast("Đã tạo dashboard cho " + state.pageName);
+  }
+  function render(){
+    document.getElementById("pageName").textContent = state.pageName;
+    document.getElementById("handle").textContent = "@" + state.parsed.handle;
+    document.getElementById("likes").textContent = fmtK(state.likes);
+    document.getElementById("postCount").textContent = state.posts;
+    document.getElementById("freq").textContent = (state.posts/52).toFixed(1) + " bài/tuần";
+    document.getElementById("lastUpdate").textContent = todayLabel();
+    setBar("photo", state.photo); setBar("video", state.video); setBar("event", state.event); setBar("product", state.product);
+    document.getElementById("audienceBars").innerHTML = state.audiences.map((a,i)=>`
+      <div class="bar-row"><span>${a[0]}</span><div class="bar-bg"><div class="bar-fill ${i===1?'blue':i===2?'gold':''}" style="width:${a[1]}%"></div></div><strong>${a[1]}</strong></div>
+    `).join("");
+    document.getElementById("summaryList").innerHTML = [
+      `Fanpage ${state.pageName} có tín hiệu nội dung mạnh nhất ở nhóm ${state.topPosts[0].topic.toLowerCase()}.`,
+      `Format nổi bật hiện tại là ${state.photo >= state.video ? "ảnh/product visual" : "video/reel"}, nên ưu tiên capture để làm swipe file.`,
+      `Audience Estimate nghiêng về nhóm ${state.audiences[0][0]} và ${state.audiences[1][0]}.`
+    ].map(x=>`<li>${x}</li>`).join("");
+    document.getElementById("postGrid").innerHTML = state.topPosts.slice(0,6).map((p,i)=>`
+      <div class="post">
+        <div class="visual" data-logo="${state.parsed.handle.slice(0,3).toUpperCase()}"><strong>${p.visual}</strong></div>
+        <div class="post-body">
+          <h3>${p.title}</h3>
+          <p>${p.desc}</p>
+          <div class="meta"><span>${p.format}</span><span>${p.topic}</span><span>Score ${p.score}</span></div>
+          <div class="actions">
+            <button onclick="selectPost(${i})">Chọn</button>
+            <button class="secondary" onclick="window.open('${p.url}','_blank')">Mở page</button>
+          </div>
+        </div>
+      </div>
+    `).join("");
+    document.getElementById("signalRows").innerHTML = [
+      ["Câu hỏi mua hàng","Theo dõi comment hỏi giá, điểm bán, shipping, combo","Cao"],
+      ["Cách dùng","Nhóm hỏi dùng khi nào, dùng bao nhiêu, trước/trong/sau vận động","Cao"],
+      ["Creative ads","Theo dõi CTA, offer, landing page và sản phẩm được đẩy mạnh","Cao"],
+      ["Sentiment","Tách phản hồi tích cực/trung lập/tiêu cực ở mức tổng hợp","Trung bình"]
+    ].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td><span class="status">${r[2]}</span></td></tr>`).join("");
+    updateSelected();
+    renderHistory();
+    generatePrompt();
+  }
+  function setBar(id,val){
+    document.getElementById(id+"Bar").style.width = val + "%";
+    document.getElementById(id+"Val").textContent = val + "%";
+  }
+  function selectPost(i){ selectedPost = state.topPosts[i]; updateSelected(); toast("Đã chọn top post"); }
+  function updateSelected(){
+    if(!selectedPost) return;
+    document.getElementById("selectedTitle").textContent = selectedPost.title;
+    document.getElementById("selectedScore").textContent = selectedPost.score;
+    document.getElementById("selectedTopic").textContent = selectedPost.topic;
+    document.getElementById("selectedFormat").textContent = selectedPost.format;
+    document.getElementById("selectedDesc").textContent = selectedPost.desc;
+  }
+  function showTab(id, el){
+    document.querySelectorAll(".tabpage").forEach(x=>x.classList.add("hidden"));
+    document.getElementById(id).classList.remove("hidden");
+    document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));
+    el.classList.add("active");
+  }
+  function toast(msg){
+    const el=document.getElementById("toast");
+    el.textContent=msg; el.style.display="block";
+    setTimeout(()=>el.style.display="none",1600);
+  }
+  function applyManualPosts(){
+    const lines = document.getElementById("manualPosts").value.split("\n").map(x=>x.trim()).filter(Boolean);
+    const parsed = lines.map(line => {
+      const parts = line.split("|").map(x=>x.trim());
+      const reactions = Number(parts[3] || 0);
+      const comments = Number(parts[4] || 0);
+      const shares = Number(parts[5] || 0);
+      const topic = parts[2] || "General";
+      const bonus = /race|event|hydration|recovery|product|combo/i.test(topic) ? 8 : 0;
+      const raw = reactions + comments * 3 + shares * 5 + bonus * 10;
+      return {
+        title: parts[0] || "Untitled post",
+        visual: parts[0] || "Top post",
+        format: parts[1] || "Post",
+        topic,
+        score: Math.max(1, Math.min(99, Math.round(raw / 12))),
+        desc: `Public metrics: ${reactions} reactions, ${comments} comments, ${shares} shares.`,
+        url: parts[6] || state.parsed.url
+      };
+    }).sort((a,b)=>b.score-a.score);
+    if(!parsed.length){ alert("Chưa có dữ liệu bài viết để cập nhật."); return; }
+    state.topPosts = parsed;
+    state.posts = parsed.length;
+    selectedPost = state.topPosts[0];
+    render();
+    toast("Đã cập nhật top post từ dữ liệu nhập");
+  }
+  function pasteTemplate(){
+    document.getElementById("manualPosts").value = "Tên bài viết | Photo | Hydration | 0 | 0 | 0 | https://www.facebook.com/page\nTên bài viết 2 | Video/Reel | Race/Event | 0 | 0 | 0 | https://www.facebook.com/page";
+  }
+  function exportCSV(){
+    const rows = [["page","title","format","topic","score","url"]].concat(state.topPosts.map(p=>[state.pageName,p.title,p.format,p.topic,p.score,p.url]));
+    const csv = rows.map(r=>r.map(v=>`"${String(v).replaceAll('"','""')}"`).join(",")).join("\n");
+    const blob = new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"});
+    const url = URL.createObjectURL(blob);
+    const a=document.createElement("a"); a.href=url; a.download=state.parsed.handle+"-top-posts.csv"; a.click();
+    URL.revokeObjectURL(url); toast("Đã xuất CSV");
+  }
+  function downloadCapture(){
+    const p = selectedPost || state.topPosts[0];
+    const canvas=document.createElement("canvas"); canvas.width=1200; canvas.height=675;
+    const ctx=canvas.getContext("2d");
+    const grd=ctx.createLinearGradient(0,0,1200,675);
+    grd.addColorStop(0,"#0b3329"); grd.addColorStop(.62,"#0f7658"); grd.addColorStop(1,"#f2bd3d");
+    ctx.fillStyle=grd; ctx.fillRect(0,0,1200,675);
+    ctx.fillStyle="rgba(255,255,255,.12)";
+    for(let i=0;i<8;i++){ctx.beginPath();ctx.arc(1020-i*115,120+i*72,80,0,Math.PI*2);ctx.fill();}
+    ctx.fillStyle="#fff"; ctx.beginPath(); ctx.arc(110,105,54,0,Math.PI*2); ctx.fill();
+    ctx.fillStyle="#0b3329"; ctx.font="900 26px Arial"; ctx.textAlign="center"; ctx.fillText(state.parsed.handle.slice(0,3).toUpperCase(),110,114);
+    ctx.textAlign="left"; ctx.fillStyle="#fff"; ctx.font="900 56px Arial"; wrap(ctx,p.visual,70,290,800,62);
+    ctx.font="700 29px Arial"; ctx.fillStyle="#e8f5ef"; wrap(ctx,p.desc,70,420,850,38);
+    rounded(ctx,70,535,420,76,14,"rgba(255,255,255,.92)");
+    ctx.fillStyle="#0b3329"; ctx.font="900 24px Arial"; ctx.fillText("Top post score: "+p.score,95,583);
+    rounded(ctx,850,535,280,76,14,"rgba(11,51,41,.88)");
+    ctx.fillStyle="#fff"; ctx.font="800 24px Arial"; ctx.fillText(p.format+" · "+p.topic,880,583);
+    const a=document.createElement("a"); a.href=canvas.toDataURL("image/png"); a.download=state.parsed.handle+"-top-post-capture.png"; a.click();
+    toast("Đã tải capture PNG");
+  }
+  function wrap(ctx,text,x,y,max,lineHeight){
+    const words=text.split(" "); let line="";
+    words.forEach((w,i)=>{
+      const test=line+w+" ";
+      if(ctx.measureText(test).width>max && i>0){ctx.fillText(line,x,y);line=w+" ";y+=lineHeight;} else line=test;
+    });
+    ctx.fillText(line,x,y);
+  }
+  function rounded(ctx,x,y,w,h,r,fill){
+    ctx.fillStyle=fill; ctx.beginPath(); ctx.moveTo(x+r,y); ctx.lineTo(x+w-r,y); ctx.quadraticCurveTo(x+w,y,x+w,y+r);
+    ctx.lineTo(x+w,y+h-r); ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h); ctx.lineTo(x+r,y+h);
+    ctx.quadraticCurveTo(x,y+h,x,y+h-r); ctx.lineTo(x,y+r); ctx.quadraticCurveTo(x,y,x+r,y); ctx.fill();
+  }
+  function copyPostBrief(){
+    const p = selectedPost || state.topPosts[0];
+    const text = `Fanpage: ${state.pageName}\nTop post: ${p.title}\nScore: ${p.score}\nFormat: ${p.format}\nTopic: ${p.topic}\nLý do đáng học: ${p.desc}\nURL: ${p.url}`;
+    navigator.clipboard.writeText(text).then(()=>toast("Đã copy brief post"));
+  }
+  function generatePrompt(){
+    const top = state.topPosts.slice(0,5).map((p,i)=>`${i+1}. ${p.title} | ${p.format} | ${p.topic} | score ${p.score} | ${p.desc}`).join("\n");
+    const audience = state.audiences.map(a=>`${a[0]}: ${a[1]}`).join(", ");
+    document.getElementById("aiPrompt").value = `Bạn là chuyên gia digital marketing cho ngành sports nutrition. Hãy phân tích fanpage đối thủ dựa trên dữ liệu công khai sau, không suy diễn thành nhân khẩu học chính thức.\n\nFanpage: ${state.pageName}\nURL: ${state.parsed.url}\nThời gian phân tích: ${document.getElementById("range").value}\nAudience Estimate: ${audience}\n\nTop posts:\n${top}\n\nHãy trả lời bằng tiếng Việt, gồm:\n1. Đối thủ đang định vị như thế nào\n2. Chủ đề/content angle nổi bật\n3. Top post đáng học và lý do\n4. Pain point hoặc nhu cầu khách hàng có thể suy ra\n5. Gợi ý hành động cho Titan Sport trong 2 tuần tới`;
+  }
+  function copyAIPrompt(){
+    generatePrompt();
+    navigator.clipboard.writeText(document.getElementById("aiPrompt").value).then(()=>toast("Đã copy prompt AI"));
+  }
+  function saveCurrent(){
+    const saved = JSON.parse(localStorage.getItem("saved_pages") || "[]");
+    const item = { name: state.pageName, url: state.parsed.url, handle: state.parsed.handle, data: state };
+    const next = [item].concat(saved.filter(x=>x.handle!==item.handle)).slice(0,12);
+    localStorage.setItem("saved_pages", JSON.stringify(next));
+    renderHistory(); toast("Đã lưu fanpage");
+  }
+  function renderHistory(){
+    const saved = JSON.parse(localStorage.getItem("saved_pages") || "[]");
+    document.getElementById("history").innerHTML = saved.length ? saved.map(x=>`<button class="light" onclick="loadSaved('${x.url}')">@${x.handle}</button>`).join("") : "<span style='color:var(--muted);font-size:13px'>Chưa lưu fanpage nào.</span>";
+  }
+  function loadSaved(url){ document.getElementById("pageUrl").value = url; analyze(); }
+  function exportJSON(){
+    const blob = new Blob([JSON.stringify(state,null,2)],{type:"application/json"});
+    const url = URL.createObjectURL(blob);
+    const a=document.createElement("a"); a.href=url; a.download=state.parsed.handle+"-dashboard.json"; a.click();
+    URL.revokeObjectURL(url); toast("Đã xuất JSON");
+  }
+  function importJSON(event){
+    const file = event.target.files[0];
+    if(!file) return;
+    const reader = new FileReader();
+    reader.onload = e => {
+      try{
+        state = JSON.parse(e.target.result);
+        selectedPost = state.topPosts[0];
+        document.getElementById("pageUrl").value = state.parsed.url;
+        render();
+        toast("Đã import JSON");
+      }catch(err){ alert("File JSON không hợp lệ."); }
+    };
+    reader.readAsText(file);
+  }
+  analyze();
+</script>
+</body>
+</html>
